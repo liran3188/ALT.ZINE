@@ -9,24 +9,24 @@ It reads stuff. You can write stuff. It’s a Zine, but "Alt." Get it? It doesn�
 
 ## Who is it for?
 *   People with physical keyboards/numpads on Android.
-*   People who hate touching their screen because fingerprints are gross.
 *   People who think a 3x3 grid is the peak of UI design.
 *   Fl0k1.
 
 ## Why does it exist?
-Because modern Android apps assume you have thumbs the size of toothpicks and the precision of a surgeon. We have a numpad. We have a D-pad. Why the hell aren't we using them? So, we built this. Now we're using them. Happy?
+Because modern Android apps assume you have thumbs the size of toothpicks and the precision of a surgeon. We have a numpad. We have a D-pad. Why the hell aren't we using them? So, I built this. Now we're using them. Happy?
 
-## Minimal Features (Because we’re lazy)
+## Minimal Features (Because that's what i needed)
 *   **A 3x3 Grid:** It’s like a numpad, but on your screen. Revolutionary.
 *   **Notes:** You can type words. They save when you hit 'Back'. Don't forget, or they’re gone. Life is hard.
 *   **Last Note:** One button to jump back into your last half-finished thought.
-*   **List View:** Navigate your notes with a D-pad like it’s 2004. Delete them with a left click if they're embarrassing.
-*   **eReader:** (Coming soon, maybe. Depends on how much coffee we have.)
+*   **Notes List:** Navigate your notes with a D-pad like it’s 2004. Delete them with a left click if they're embarrassing.
+*   **eReader:** you can pretend to read something deep, navigate with your D-pad.
+*   **Device-Wide Cursor:** tired of pressing your screen? good, me too. now you can navigate your phone using a skull shaped cursor controlled by your D-pad.
 
 ## How to use it (If you can't figure it out)
 1.  **Press a number:** Go to a page.
 2.  **Press Back:** Go Home.
-3.  **In the List:** ↑↓ to move, → to edit, ← to delete.
+3.  **Cursor:** Navigate it with the D-pad, emulate a screen press with Enter.
 4.  **Don't complain:** It works on my machine.
 
 If it crashes, it’s probably your phone's fault. Or yours. Mostly yours.
