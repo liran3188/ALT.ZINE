@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">AltZine</string>
+    <string name="cursor_service_label">AltZine Cursor</string>
+    <string name="cursor_service_description">Shows a device-wide cursor you steer with the D-pad. Toggle it with the accessibility button, press Enter to click, and hold Enter while pressing a direction to drag or scroll.</string>
 </resources>

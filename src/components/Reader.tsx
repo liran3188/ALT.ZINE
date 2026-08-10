@@ -1,19 +1,24 @@
 import React from 'react';
-import { StyleSheet, View, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+
 import { Book } from '../types';
+import { Theme } from '../theme/themes';
+import { Typography } from '../theme/typography';
+import { useThemedStyles } from '../theme/useThemedStyles';
 
 interface ReaderProps {
   book: Book;
 }
 
 export const Reader: React.FC<ReaderProps> = ({ book }) => {
+  const styles = useThemedStyles(makeStyles);
   return (
-    <View style={styles.readerContainer}>
-      <View style={styles.segmentWrapper}>
-        <Text style={styles.segmentText}>{book.segments[book.currentSegment]}</Text>
+    <View style={styles.container}>
+      <View style={styles.body}>
+        <Text style={styles.segment}>{book.segments[book.currentSegment]}</Text>
       </View>
-      <View style={styles.readerFooter}>
-        <Text style={styles.readerProgress}>
+      <View style={styles.footer}>
+        <Text style={styles.progress}>
           {book.currentSegment + 1} / {book.totalSegments}
         </Text>
       </View>
@@ -21,10 +26,27 @@ export const Reader: React.FC<ReaderProps> = ({ book }) => {
   );
 };
 
-const styles = StyleSheet.create({
-  readerContainer: { flex: 1, backgroundColor: '#000' },
-  segmentWrapper: { flex: 1, justifyContent: 'flex-start', padding: 25, paddingTop: 40 },
-  segmentText: { color: '#CCC', fontSize: 16, lineHeight: 24, textAlign: 'left', fontFamily: 'VT323-Regular' },
-  readerFooter: { padding: 15, borderTopWidth: 1, borderTopColor: '#111', alignItems: 'center' },
-  readerProgress: { color: '#444', fontSize: 10, letterSpacing: 2, fontFamily: 'VT323-Regular' },
-});
+const makeStyles = (theme: Theme, type: Typography) =>
+  StyleSheet.create({
+    container: { flex: 1 },
+    body: { flex: 1, justifyContent: 'flex-start', padding: 25, paddingTop: 40 },
+    segment: {
+      color: theme.read,
+      fontSize: 16 * type.scale,
+      lineHeight: 24 * type.scale,
+      textAlign: 'left',
+      fontFamily: type.family,
+    },
+    footer: {
+      padding: 15,
+      borderTopWidth: 1,
+      borderTopColor: theme.surface,
+      alignItems: 'center',
+    },
+    progress: {
+      color: theme.dim,
+      fontSize: 10 * type.scale,
+      letterSpacing: 2,
+      fontFamily: type.family,
+    },
+  });
