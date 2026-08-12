@@ -2,6 +2,10 @@
   "migIndex": 1,
   "data": [
     {
+      "path": "assets/fonts/pixelart-icons-font.ttf",
+      "sha1": "02d0cb16dd96e7aeb7c9b90c42a72681feb8ab88"
+    },
+    {
       "path": "assets/fonts/VT323-Regular.ttf",
       "sha1": "a4cbe89ec9e1bf6ddd26c53c118f587f1b465f25"
     }

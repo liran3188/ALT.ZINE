@@ -1,6 +1,13 @@
 import React from 'react';
-import { StyleSheet, View, FlatList, Text } from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
+
 import { Note } from '../types';
+import { Theme } from '../theme/themes';
+import { Typography } from '../theme/typography';
+import { useTheme } from '../theme/ThemeContext';
+import { useThemedStyles } from '../theme/useThemedStyles';
+import { Icon } from './Icon';
+import { ListFooter } from './ListFooter';
 
 interface NotesListProps {
   notes: Note[];
@@ -8,44 +15,72 @@ interface NotesListProps {
 }
 
 export const NotesList: React.FC<NotesListProps> = ({ notes, selectedIndex }) => {
+  const styles = useThemedStyles(makeStyles);
+  const { theme, typography } = useTheme();
+  const iconSize = 20 * typography.scale;
   return (
-    <View style={styles.listContainer}>
+    <View style={styles.container}>
       <FlatList
         data={notes}
         keyExtractor={(item) => item.id}
-        renderItem={({ item, index }) => (
-          <View style={[styles.listItem, index === selectedIndex && styles.selectedItem]}>
-            <Text style={[styles.icon, index === selectedIndex && { color: '#F00' }]}>🗑</Text>
-            <View style={styles.divider} />
-            <Text style={styles.listText} numberOfLines={1}>
-              {item.text.split('\n')[0]}
-            </Text>
-            <View style={styles.divider} />
-            <Text style={[styles.icon, index === selectedIndex && { color: '#0F0' }]}>✎</Text>
-          </View>
-        )}
-        ListEmptyComponent={<Text style={styles.emptyText}>NO NOTES</Text>}
+        renderItem={({ item, index }) => {
+          const isSelected = index === selectedIndex;
+          return (
+            <View style={[styles.row, isSelected && styles.rowSelected]}>
+              <Icon
+                name="delete"
+                size={iconSize}
+                color={isSelected ? theme.danger : theme.faint}
+                style={styles.icon}
+              />
+              <View style={styles.divider} />
+              <Text style={styles.text} numberOfLines={1}>
+                {item.text.split('\n')[0]}
+              </Text>
+              <View style={styles.divider} />
+              <Icon
+                name="editNote"
+                size={iconSize}
+                color={isSelected ? theme.accent : theme.faint}
+                style={styles.icon}
+              />
+            </View>
+          );
+        }}
+        ListEmptyComponent={<Text style={styles.empty}>NO NOTES</Text>}
       />
-      <Text style={styles.backHint}>↑↓ NAV | → EDIT | ← DEL | BACK: HOME</Text>
+      <ListFooter text="↑↓ NAV | → EDIT | ← DEL | BACK: HOME" />
     </View>
   );
 };
 
-const styles = StyleSheet.create({
-  listContainer: { flex: 1 },
-  listItem: { flexDirection: 'row', alignItems: 'center', padding: 15, borderBottomWidth: 1, borderBottomColor: '#111' },
-  selectedItem: { backgroundColor: '#111', borderColor: '#0F0', borderBottomWidth: 1 },
-  listText: { flex: 1, color: '#FFF', fontSize: 16, paddingHorizontal: 10, fontFamily: 'VT323-Regular' },
-  icon: { color: '#222', fontSize: 18, paddingHorizontal: 15, fontFamily: 'VT323-Regular' },
-  divider: { width: 1, height: 20, backgroundColor: '#222' },
-  emptyText: { color: '#222', textAlign: 'center', marginTop: 100, fontSize: 16, fontFamily: 'VT323-Regular' },
-  backHint: {
-    color: '#444',
-    fontSize: 10,
-    padding: 15,
-    textAlign: 'center',
-    letterSpacing: 1,
-    textTransform: 'uppercase',
-    fontFamily: 'VT323-Regular',
-  },
-});
+const makeStyles = (theme: Theme, type: Typography) =>
+  StyleSheet.create({
+    container: { flex: 1 },
+    row: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      padding: 15,
+      borderBottomWidth: 1,
+      borderBottomColor: theme.surface,
+    },
+    rowSelected: { backgroundColor: theme.surface, borderColor: theme.accent },
+    text: {
+      flex: 1,
+      color: theme.text,
+      fontSize: 16 * type.scale,
+      paddingHorizontal: 10,
+      fontFamily: type.family,
+    },
+    icon: {
+      paddingHorizontal: 15,
+    },
+    divider: { width: 1, height: 20, backgroundColor: theme.border },
+    empty: {
+      color: theme.faint,
+      textAlign: 'center',
+      marginTop: 100,
+      fontSize: 16 * type.scale,
+      fontFamily: type.family,
+    },
+  });

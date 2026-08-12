@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Configuration for the device-wide D-pad cursor. We need to filter hardware key
+  events (to steer the cursor), perform gestures (to click/drag on behalf of the
+  user), and expose the floating accessibility button (to toggle the cursor).
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeAllMask"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault|flagRequestFilterKeyEvents|flagRequestAccessibilityButton"
+    android:canPerformGestures="true"
+    android:canRequestFilterKeyEvents="true"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/cursor_service_description"
+    android:notificationTimeout="0" />

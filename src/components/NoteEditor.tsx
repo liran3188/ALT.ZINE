@@ -1,36 +1,63 @@
-import React from 'react';
-import { StyleSheet, View, TextInput, Text } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Keyboard, StyleSheet, TextInput, View } from 'react-native';
+
+import { Theme } from '../theme/themes';
+import { Typography } from '../theme/typography';
+import { useTheme } from '../theme/ThemeContext';
+import { useThemedStyles } from '../theme/useThemedStyles';
+import { ListFooter } from './ListFooter';
 
 interface NoteEditorProps {
   text: string;
   onChangeText: (text: string) => void;
-  inputRef: React.RefObject<TextInput>;
 }
 
-export const NoteEditor: React.FC<NoteEditorProps> = ({ text, onChangeText, inputRef }) => {
+/**
+ * Full-screen note editor. Owns its own focus lifecycle: it grabs the keyboard
+ * on mount and releases it on unmount (i.e. when navigating away / saving).
+ */
+export const NoteEditor: React.FC<NoteEditorProps> = ({ text, onChangeText }) => {
+  const styles = useThemedStyles(makeStyles);
+  const { theme } = useTheme();
+  const inputRef = useRef<TextInput>(null);
+
+  useEffect(() => {
+    const node = inputRef.current;
+    const timer = setTimeout(() => node?.focus(), 100);
+    return () => {
+      clearTimeout(timer);
+      node?.blur();
+      Keyboard.dismiss();
+    };
+  }, []);
+
   return (
-    <View style={styles.editorContainer}>
+    <View style={styles.container}>
       <TextInput
         ref={inputRef}
-        style={styles.textInput}
+        style={styles.input}
         multiline
         value={text}
         onChangeText={onChangeText}
+        textAlignVertical="top"
+        cursorColor={theme.accent}
+        selectionColor={theme.accent}
+        underlineColorAndroid="transparent"
       />
-      <Text style={styles.editorHint}>Press BACK to save</Text>
+      <ListFooter text="Press BACK to save" />
     </View>
   );
 };
 
-const styles = StyleSheet.create({
-  editorContainer: { flex: 1, backgroundColor: '#000' },
-  textInput: {
-    flex: 1,
-    color: '#FFF',
-    fontSize: 18,
-    padding: 20,
-    textAlignVertical: 'top',
-    fontFamily: 'VT323-Regular',
-  },
-  editorHint: { color: '#333', fontSize: 10, padding: 10, textAlign: 'center', fontFamily: 'VT323-Regular' },
-});
+const makeStyles = (theme: Theme, type: Typography) =>
+  StyleSheet.create({
+    container: { flex: 1 },
+    input: {
+      flex: 1,
+      color: theme.text,
+      fontSize: 18 * type.scale,
+      padding: 20,
+      textAlignVertical: 'top',
+      fontFamily: type.family,
+    },
+  });
